@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha E-Commerce Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🛍️ CodeAlpha Store</div>
+            <div class="nav-links">
+                <button id="homeBtn" class="nav-btn active">Shop</button>
+                <button id="cartBtn" class="nav-btn">Cart (<span id="cartCount">0</span>)</button>
+                <button id="ordersBtn" class="nav-btn">Orders</button>
+                <button id="logoutBtn" class="nav-btn logout-btn" style="display:none;">Logout</button>
+                <button id="loginBtn" class="nav-btn login-btn">Login/Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <h2>Login</h2>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p id="loginError" class="error-msg"></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <h2>Create Account</h2>
+                    <input type="text" id="registerName" placeholder="Full Name" required>
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                    <input type="password" id="registerConfirm" placeholder="Confirm Password" required>
+                    <button type="submit" class="btn-primary">Register</button>
+                    <p id="registerError" class="error-msg"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Products Page -->
+        <div id="productsPage" class="page active">
+            <h1>Our Products</h1>
+            <div id="productsGrid" class="products-grid">
+                <!-- Products loaded here -->
+            </div>
+        </div>
+
+        <!-- Product Details Modal -->
+        <div id="detailsModal" class="modal">
+            <div class="modal-content details-modal">
+                <span class="close">&times;</span>
+                <div class="product-details">
+                    <img id="detailImage" src="" alt="Product">
+                    <div class="details-info">
+                        <h2 id="detailName"></h2>
+                        <p id="detailDescription"></p>
+                        <div class="price-stock">
+                            <p class="price">Price: $<span id="detailPrice"></span></p>
+                            <p class="stock">Stock: <span id="detailStock"></span></p>
+                        </div>
+                        <div class="quantity-selector">
+                            <label for="quantityInput">Quantity:</label>
+                            <input type="number" id="quantityInput" min="1" value="1">
+                        </div>
+                        <button id="addToCartBtn" class="btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="page">
+            <h1>Shopping Cart</h1>
+            <div id="cartContent">
+                <div id="emptyCart" class="empty-message">Your cart is empty</div>
+                <div id="cartItems" class="cart-items"></div>
+                <div id="cartSummary" class="cart-summary" style="display:none;">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>$10</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">$0</span>
+                    </div>
+                    <button id="checkoutBtn" class="btn-primary full-width">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkoutPage" class="page">
+            <h1>Checkout</h1>
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-section">
+                    <h3>Shipping Address</h3>
+                    <input type="text" id="fullName" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="text" id="address" placeholder="Street Address" required>
+                    <div class="form-row">
+                        <input type="text" id="city" placeholder="City" required>
+                        <input type="text" id="state" placeholder="State" required>
+                        <input type="text" id="zip" placeholder="ZIP Code" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Payment Method</h3>
+                    <label>
+                        <input type="radio" name="payment" value="credit-card" checked> Credit Card
+                    </label>
+                    <label>
+                        <input type="radio" name="payment" value="debit-card"> Debit Card
+                    </label>
+                    <label>
+                        <input type="radio" name="payment" value="paypal"> PayPal
+                    </label>
+                </div>
+
+                <div class="form-section">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutSummary" class="checkout-summary"></div>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Place Order</button>
+                <button type="button" id="backToCartBtn" class="btn-secondary full-width">Back to Cart</button>
+            </form>
+        </div>
+
+        <!-- Orders Page -->
+        <div id="ordersPage" class="page">
+            <h1>My Orders</h1>
+            <div id="ordersList" class="orders-list">
+                <p class="empty-message">No orders yet</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-content">
+                <div class="success-icon">✓</div>
+                <h2 id="successTitle">Success!</h2>
+                <p id="successMessage">Your order has been placed successfully</p>
+                <button id="successCloseBtn" class="btn-primary">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
